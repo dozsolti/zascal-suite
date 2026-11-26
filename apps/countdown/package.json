@@ -27,6 +27,7 @@
     "babel-plugin-react-compiler": "^1.0.0",
     "oxlint": "^1.90.0",
     "typescript": "catalog:",
-    "vite": "catalog:"
+    "vite": "catalog:",
+    "vite-plugin-pwa": "catalog:"
   }
 }
