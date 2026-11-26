@@ -1,0 +1,39 @@
+{
+  "name": "zascal-suite-ui",
+  "module": "index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "bun check"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "catalog:",
+    "postcss": "^8.5.33",
+    "postcss-preset-mantine": "^1.18.0",
+    "postcss-simple-vars": "^7.0.1"
+  },
+  "peerDependencies": {
+    "react": "catalog:",
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "@mantine/carousel": "^9.8.2",
+    "@mantine/charts": "^9.8.2",
+    "@mantine/core": "^9.8.2",
+    "@mantine/dates": "^9.8.2",
+    "@mantine/form": "^9.8.2",
+    "@mantine/hooks": "^9.8.2",
+    "@mantine/lightbox": "^9.8.2",
+    "@mantine/modals": "^9.8.2",
+    "@mantine/notifications": "^9.8.2",
+    "@mantine/spotlight": "^9.8.2",
+    "dayjs": "^1.11.23",
+    "embla-carousel": "^8.5.2",
+    "embla-carousel-react": "^8.5.2",
+    "recharts": "^3.11.1"
+  }
+}

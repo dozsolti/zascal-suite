@@ -1,0 +1,42 @@
+{
+  "name": "zascal-suite",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*"
+    ],
+    "catalog": {
+      "@types/node": "^24.19.2",
+      "@types/react": "^19.3.0",
+      "@types/react-dom": "^19.3.0",
+      "react": "^19.3.1",
+      "react-dom": "^19.3.1",
+      "typescript": "~7.0.2",
+      "vite": "^8.3.6",
+      "vite-plugin-pwa": "^2.0.0"
+    },
+    "catalogs": {
+      "ui": {
+        "@tailwindcss/vite": "^4.3.5",
+        "tailwindcss": "^4.3.5"
+      }
+    }
+  },
+  "scripts": {
+    "dev:countdown": "bun --filter countdown dev",
+    "typecheck": "bun check"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
