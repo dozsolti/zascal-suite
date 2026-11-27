@@ -15,6 +15,11 @@ const theme = createTheme({
       dark: "white",
       light: "black",
     }),
+    reverseAdaptive: virtualColor({
+      name: "reverseAdaptive",
+      dark: "black",
+      light: "white",
+    }),
   },
   autoContrast: true,
   primaryColor: "adaptive",

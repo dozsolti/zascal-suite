@@ -1,19 +1,17 @@
-import { useState } from "react";
-import { Button, PageLayout, ZascalSuiteUIProvider } from "zascal-suite-ui";
+import { ZascalSuiteUIProvider } from "zascal-suite-ui";
+import HomePage from "./pages/home/home";
+
+import { createBrowserRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
+
+const router = createBrowserRouter([{ path: "/", Component: HomePage }], {
+  basename: "/zascal-suite/countdown",
+});
 
 function App() {
-  const [count, setCount] = useState(0);
   return (
     <ZascalSuiteUIProvider>
-      <PageLayout>
-        <section>
-          <h1 className="mb-2 font-bold text-lg">Get started</h1>
-
-          <Button onClick={() => setCount((count) => count + 1)}>
-            Count is {count}
-          </Button>
-        </section>
-      </PageLayout>
+      <RouterProvider router={router} />
     </ZascalSuiteUIProvider>
   );
 }
