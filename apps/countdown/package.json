@@ -12,6 +12,7 @@
   "dependencies": {
     "@tailwindcss/vite": "catalog:ui",
     "dayjs": "catalog:",
+    "idb-keyval": "^6.3.0",
     "isbot": "^5",
     "manage-model": "catalog:",
     "react": "catalog:",

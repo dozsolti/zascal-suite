@@ -1,4 +1,5 @@
 import "@mantine/core/styles.css";
+import "@mantine/dates/styles.css";
 import {
   colorsTuple,
   createTheme,
@@ -30,5 +31,9 @@ export function ZascalSuiteUIProvider({
 }: {
   children: React.ReactNode;
 }) {
-  return <MantineProvider theme={theme}>{children}</MantineProvider>;
+  return (
+    <MantineProvider theme={theme} forceColorScheme="dark">
+      {children}
+    </MantineProvider>
+  );
 }

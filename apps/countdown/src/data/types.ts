@@ -1,6 +1,6 @@
 export type Countdown = {
   id: string;
-  title: string;
+  name: string;
 
   description?: string;
   createdAt: Date;
