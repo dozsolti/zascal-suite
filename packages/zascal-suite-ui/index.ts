@@ -1,4 +1,4 @@
-export { PageLayout } from "./components/page-layout";
+export { PageLayout, type TabHook } from "./components/page-layout";
 export { ZascalSuiteUIProvider } from "./components/provider";
 export { Button } from "./components/button";
 
@@ -20,7 +20,9 @@ export {
   Skeleton,
   Collapse,
   Modal,
+  Menu,
+  EmptyState,
 } from "@mantine/core";
 
-export { useInterval, useDisclosure } from "@mantine/hooks";
+export { useInterval, useDisclosure, useClipboard } from "@mantine/hooks";
 export { DateTimePicker } from "@mantine/dates";

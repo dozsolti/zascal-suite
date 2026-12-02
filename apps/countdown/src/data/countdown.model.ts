@@ -2,6 +2,7 @@ import { manageModel } from "manage-model";
 import type { Countdown } from "./types";
 import { remap } from "zascal-suite-ui";
 import dayjs from "dayjs";
+import { IS_PRODUCTION } from "./constants";
 
 type DateFormat = "short" | "long";
 const dateFormats: Record<DateFormat, string> = {
@@ -92,6 +93,31 @@ export const countdownModel = manageModel<Countdown>()(
           100,
         ),
       date: (c, f: DateFormat) => dayjs(c.endsAt).format(dateFormats[f]),
+      copyVariants: (c) => {
+        const remaining = countdownModel.to.remainingTimesArray(c);
+        return [
+          {
+            name: "Name: days, hours, minutes",
+            value: `${c.name}: ${remaining.map((r) => `${r.value} ${r.name}`).join(", ")}`,
+          },
+        ];
+      },
+    },
+    is: {
+      notFinished: (c: Countdown) => new Date() < c.endsAt,
     },
   },
 );
+
+export const countdownsModel = manageModel<Countdown[]>()({
+  inits: {
+    default: () => {
+      if (IS_PRODUCTION) return [];
+      return [
+        countdownModel.templates.xmas,
+        countdownModel.templates.newYear,
+        countdownModel.templates.nextYear,
+      ];
+    },
+  },
+});
