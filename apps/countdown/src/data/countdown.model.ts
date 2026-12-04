@@ -2,22 +2,30 @@ import { manageModel } from "manage-model";
 import type { Countdown } from "./types";
 import { remap } from "zascal-suite-ui";
 import dayjs from "dayjs";
-import { IS_PRODUCTION } from "./constants";
-
-type DateFormat = "short" | "long";
-const dateFormats: Record<DateFormat, string> = {
-  short: "DD MMM HH:mm",
-  long: "MMMM D, YYYY",
-};
+import { IS_PRODUCTION } from "../utils/constants";
+import { COLOR_SWATCH, COUNTDOWN_DEFAULT_COLOR } from "@/utils/color";
+import { type DateFormat, dateFormats } from "@/utils/date";
 
 export const countdownModel = manageModel<Countdown>()(
   {
     templates: {
+      default: {
+        id: "default",
+        name: "",
+        description: "",
+        createdAt: new Date(),
+        startsAt: new Date(),
+        endsAt: new Date(Date.now() + 24 * 60 * 60 * 1000), // 1 day from now
+        color: COUNTDOWN_DEFAULT_COLOR,
+        icon: "christmas-stocking",
+      },
       xmas: {
         id: "xmas",
         name: "Christmas",
         createdAt: new Date(),
         startsAt: new Date(),
+        color: COUNTDOWN_DEFAULT_COLOR,
+        icon: "christmas-stocking",
         endsAt: new Date(2026, 11, 25),
       },
       newYear: {
@@ -26,6 +34,8 @@ export const countdownModel = manageModel<Countdown>()(
         description: "Countdown to New Year",
         createdAt: new Date(),
         startsAt: new Date(2026, 0, 1, 0, 0, 0),
+        color: COUNTDOWN_DEFAULT_COLOR,
+        icon: "christmas-stocking",
         endsAt: new Date(2026, 11, 31, 23, 59, 59),
       },
       nextYear: {
@@ -33,6 +43,8 @@ export const countdownModel = manageModel<Countdown>()(
         name: "Next Year",
         createdAt: new Date(),
         startsAt: new Date(),
+        color: COUNTDOWN_DEFAULT_COLOR,
+        icon: "christmas-stocking",
         endsAt: new Date(2027, 11, 31),
       },
     },
@@ -42,7 +54,9 @@ export const countdownModel = manageModel<Countdown>()(
         name: `Countdown ${n}`,
         createdAt: new Date(),
         startsAt: new Date(),
-        endsAt: new Date(Date.now() + 1000 * 60 * 60),
+        color: COUNTDOWN_DEFAULT_COLOR,
+        icon: "christmas-stocking",
+        endsAt: new Date(Date.now() + 1000 * 60 * 60 * 24 * 7),
       }),
     },
   },
@@ -102,9 +116,44 @@ export const countdownModel = manageModel<Countdown>()(
           },
         ];
       },
+      createFormDefault: () => {
+        return {
+          name: "",
+          description: "",
+          icon: "",
+          endsAt: countdownModel.templates.default.endsAt.toISOString(),
+          color: COLOR_SWATCH[Math.floor(Math.random() * COLOR_SWATCH.length)],
+        };
+      },
+      preview: (
+        _c: Countdown | null,
+        props: {
+          name: string;
+          description: string;
+          endsAt: string;
+          color: string;
+          icon: string;
+        } | null,
+      ) => ({
+        id: "temp",
+        name: props?.name || "Countdown name",
+        color: props?.color || COUNTDOWN_DEFAULT_COLOR,
+        icon: props?.icon || "",
+        endsAt: props?.endsAt ? new Date(props.endsAt) : new Date(),
+        description: props?.description ?? "",
+        createdAt: new Date(),
+        startsAt: new Date(),
+      }),
     },
     is: {
       notFinished: (c: Countdown) => new Date() < c.endsAt,
+    },
+    validate: {
+      forCreate: (c: Countdown) => {
+        if (!c.name || c.name.length < 2) return false;
+        if (!c.endsAt || c.endsAt <= new Date()) return false;
+        return true;
+      },
     },
   },
 );

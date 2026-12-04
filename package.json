@@ -32,6 +32,8 @@
   },
   "scripts": {
     "dev:countdown": "bun --filter countdown dev",
+    "build:countdown": "bun --filter countdown build",
+    "size:countdown": "du -ah apps/countdown/dist",
     "typecheck": "bun check"
   },
   "devDependencies": {

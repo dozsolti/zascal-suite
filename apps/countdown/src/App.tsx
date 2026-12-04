@@ -2,15 +2,30 @@ import { ZascalSuiteUIProvider } from "zascal-suite-ui";
 import HomePage from "./pages/home/home";
 import CreatePage from "./pages/create/create";
 
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, Outlet, ScrollRestoration } from "react-router";
 import { RouterProvider } from "react-router/dom";
+import { ViewTransition } from "react";
 
 const router = createBrowserRouter(
   [
-    { path: "/", Component: HomePage },
     {
-      path: "/create",
-      Component: CreatePage,
+      path: "/",
+      Component: () => (
+        <>
+          <ScrollRestoration />
+          <Outlet />
+        </>
+      ),
+      children: [
+        {
+          path: "/",
+          Component: HomePage,
+        },
+        {
+          path: "/create",
+          Component: CreatePage,
+        },
+      ],
     },
   ],
   {
@@ -21,7 +36,9 @@ const router = createBrowserRouter(
 function App() {
   return (
     <ZascalSuiteUIProvider>
-      <RouterProvider router={router} />
+      <ViewTransition>
+        <RouterProvider router={router} />
+      </ViewTransition>
     </ZascalSuiteUIProvider>
   );
 }

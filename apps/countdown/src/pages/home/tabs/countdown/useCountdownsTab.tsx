@@ -62,7 +62,7 @@ export function useCountdownsTab(): TabHook {
           <Button
             key="header-new"
             leftSection={<PlusIcon size={14} />}
-            onClick={() => navigate("/create")}
+            onClick={() => navigate("/create", { preventScrollReset: true })}
           >
             New
           </Button>,

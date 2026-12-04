@@ -1,4 +1,5 @@
-export { PageLayout, type TabHook } from "./components/page-layout";
+export { PageLayoutTabs, type TabHook } from "./components/page-layout-tabs";
+export { PageLayout } from "./components/page-layout";
 export { ZascalSuiteUIProvider } from "./components/provider";
 export { Button } from "./components/button";
 
@@ -13,16 +14,24 @@ export {
   Card,
   Group,
   Divider,
-  Input,
+  TextInput,
   ColorInput,
   Textarea,
   RollingNumber,
   Skeleton,
+  Image,
   Collapse,
   Modal,
   Menu,
+  Stack,
+  Badge,
+  Select,
+  InputWrapper,
+  type SelectProps,
   EmptyState,
+  Overlay,
 } from "@mantine/core";
 
 export { useInterval, useDisclosure, useClipboard } from "@mantine/hooks";
-export { DateTimePicker } from "@mantine/dates";
+export { DateTimePicker, DatePicker, TimePicker } from "@mantine/dates";
+export { useForm } from "@mantine/form";
