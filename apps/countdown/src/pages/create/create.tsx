@@ -69,11 +69,8 @@ export default function CreatePage() {
           className="flex flex-col gap-4"
           onSubmit={form.onSubmit(onSubmit)}
         >
-          <div
-            className="top-15 z-10 sticky pb-3"
-            style={{ backgroundColor: "#222" }}
-          >
-            <CountdownCard c={previewCountdown} disabled={true} />
+          <div className="top-15 z-10 sticky">
+            <CountdownCard c={previewCountdown} isPreview={true} />
           </div>
           <div className="flex gap-2">
             <ColorInput
