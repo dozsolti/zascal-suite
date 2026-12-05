@@ -1,3 +1,10 @@
+import ChristmasTreeIcon from "@/assets/images/icons/events-christmas-tree-128.webp";
+import ChristmasStockingIcon from "@/assets/images/icons/events-christmas-stocking-256.webp";
+import PartyHatIcon from "@/assets/images/icons/png/events-party-hat-128.png";
+import PartyInvitationIcon from "@/assets/images/icons/png/events-party-invitation-128.png";
+import PartyMaskIcon from "@/assets/images/icons/png/events-party-mask-128.png";
+import PartyWhistleIcon from "@/assets/images/icons/png/events-party-whistle-128.png";
+
 export const ICONS = [
   {
     value: "christmas-tree",
@@ -25,13 +32,10 @@ export const ICONS = [
   },
 ];
 export const ICONS_PATH_MAP: Record<(typeof ICONS)[number]["value"], string> = {
-  "christmas-tree": "src/assets/images/icons/events-christmas-tree-128.webp",
-  "christmas-stocking":
-    "src/assets/images/icons/events-christmas-stocking-256.webp",
-  "events-party-hat": "src/assets/images/icons/png/events-party-hat-128.png",
-  "events-party-invitation":
-    "src/assets/images/icons/png/events-party-invitation-128.png",
-  "events-party-mask": "src/assets/images/icons/png/events-party-mask-128.png",
-  "events-party-whistle":
-    "src/assets/images/icons/png/events-party-whistle-128.png",
+  "christmas-tree": ChristmasTreeIcon,
+  "christmas-stocking": ChristmasStockingIcon,
+  "events-party-hat": PartyHatIcon,
+  "events-party-invitation": PartyInvitationIcon,
+  "events-party-mask": PartyMaskIcon,
+  "events-party-whistle": PartyWhistleIcon,
 };

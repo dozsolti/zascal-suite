@@ -1,4 +1,5 @@
 import { Card, Group, Skeleton, EmptyState, Button } from "zascal-suite-ui";
+import { useNavigate } from "react-router";
 import { ContentWrapper, type ContentState } from "@/components";
 import { MagnifyingGlassIcon } from "zascal-suite-ui/icons";
 import type { CountdownData } from "./useCountdownsTab";
@@ -33,32 +34,35 @@ export function CountdownsTab({
   countdownsData: CountdownData[];
   state: ContentState;
 }) {
+  const navigate = useNavigate();
   return (
-    <>
-      <div className="gap-2 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-        <ContentWrapper
-          state={state}
-          states={{
-            empty: (
-              <EmptyState
-                icon={<MagnifyingGlassIcon />}
-                title="No countdowns yet"
-                description="Add a new countdown."
-              >
-                <EmptyState.Actions>
-                  <Button variant="default">Create</Button>
-                </EmptyState.Actions>
-              </EmptyState>
-            ),
-            loading: countdownsData.map((c) => (
-              <CountdownItemSkeleton key={c.id} />
-            )),
-            content: countdownsData.map((c) => (
+    <ContentWrapper
+      state={state}
+      states={{
+        empty: (
+          <EmptyState
+            icon={<MagnifyingGlassIcon />}
+            title="No countdowns yet"
+            description="Add a new countdown."
+          >
+            <EmptyState.Actions>
+              <Button variant="default" onClick={() => navigate("/create")}>
+                Create
+              </Button>
+            </EmptyState.Actions>
+          </EmptyState>
+        ),
+        loading: countdownsData.map((c) => (
+          <CountdownItemSkeleton key={c.id} />
+        )),
+        content: (
+          <div className="gap-2 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            {countdownsData.map((c) => (
               <CountdownCard c={c} key={c.id} />
-            )),
-          }}
-        />
-      </div>
-    </>
+            ))}
+          </div>
+        ),
+      }}
+    />
   );
 }

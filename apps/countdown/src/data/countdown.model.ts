@@ -162,11 +162,7 @@ export const countdownsModel = manageModel<Countdown[]>()({
   inits: {
     default: () => {
       if (IS_PRODUCTION) return [];
-      return [
-        countdownModel.templates.xmas,
-        countdownModel.templates.newYear,
-        countdownModel.templates.nextYear,
-      ];
+      return [];
     },
   },
 });
