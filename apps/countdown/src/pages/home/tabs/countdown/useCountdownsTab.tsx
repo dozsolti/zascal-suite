@@ -33,10 +33,7 @@ export function useCountdownsTab(): TabHook {
   );
 
   useInterval(
-    () =>
-      setCountdownsData(
-        recalculateCountdowns(countdowns.filter(countdownModel.is.notFinished)),
-      ),
+    () => setCountdownsData(recalculateCountdowns(countdowns)),
     1000,
     {
       autoInvoke: true,
