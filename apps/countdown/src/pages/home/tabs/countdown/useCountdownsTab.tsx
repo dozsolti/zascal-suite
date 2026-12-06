@@ -29,11 +29,14 @@ export function useCountdownsTab(): TabHook {
   const navigate = useNavigate();
   const { countdowns } = useCountdownStore();
   const [countdownsData, setCountdownsData] = useState<CountdownData[]>(
-    recalculateCountdowns(countdowns),
+    recalculateCountdowns(countdowns.sort(countdownModel.sort.byEndDate)),
   );
 
   useInterval(
-    () => setCountdownsData(recalculateCountdowns(countdowns)),
+    () =>
+      setCountdownsData(
+        recalculateCountdowns(countdowns.sort(countdownModel.sort.byEndDate)),
+      ),
     1000,
     {
       autoInvoke: true,

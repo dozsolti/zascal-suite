@@ -189,6 +189,14 @@ export const countdownModel = manageModel<Countdown>()(
         return true;
       },
     },
+    sort: {
+      byEndDate: (a: Countdown, b: Countdown) => {
+        const now = new Date();
+        if (a.endsAt <= now && b.endsAt > now) return 1;
+        if (a.endsAt > now && b.endsAt <= now) return -1;
+        return a.endsAt.getTime() - b.endsAt.getTime();
+      },
+    },
   },
 );
 

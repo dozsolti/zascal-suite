@@ -268,11 +268,13 @@ function MenuWrapper({
             </Menu.Item>
           ))}
         </div>
-        <Overlay color="#000" backgroundOpacity={0.35} blur={1}>
-          <div className="flex justify-center items-center h-full text-white text-center">
-            Install the app and create your countdowns.
-          </div>
-        </Overlay>
+        {isMenuPreview && (
+          <Overlay color="#000" backgroundOpacity={0.35} blur={1}>
+            <div className="flex justify-center items-center h-full text-white text-center">
+              Install the app and create your countdowns.
+            </div>
+          </Overlay>
+        )}
       </Menu.Dropdown>
     </Menu>
   );
