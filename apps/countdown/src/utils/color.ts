@@ -10,7 +10,6 @@ const textColor = (hex: string = COUNTDOWN_DEFAULT_COLOR) =>
   );
 
 export const COLOR_SWATCH = [
-  "#2e2e2e",
   "#868e96",
   "#fa5252",
   "#e64980",

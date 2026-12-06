@@ -11,24 +11,33 @@ import {
   Text,
   ButtonIcon,
   Image,
+  share,
+  Overlay,
 } from "zascal-suite-ui";
 import {
   DotsThreeOutlineIcon,
   PencilSimpleIcon,
   CheckIcon,
+  ShareNetworkIcon,
   CopyIcon,
   TrashIcon,
+  PushPinIcon,
+  DownloadSimpleIcon,
 } from "zascal-suite-ui/icons";
 
 import { ICONS_PATH_MAP } from "@/utils/icons";
 import { colorToStyles } from "@/utils/color";
+import { useNavigate } from "react-router";
+import { SHARE_URL } from "@/utils/constants";
 
 export default function CountdownCard({
   c,
   isPreview,
+  isMenuPreview,
 }: {
   c: Countdown;
   isPreview?: boolean;
+  isMenuPreview?: boolean;
 }) {
   const remaining = countdownModel.to.remainingTimesArray(c);
   const percentage = countdownModel.to.percentage(c);
@@ -37,10 +46,10 @@ export default function CountdownCard({
   const { textColor, backgroundColor, borderColor } = colorToStyles(c.color);
 
   return (
-    <MenuWrapper c={c} disabled={isPreview}>
+    <MenuWrapper c={c} disabled={isPreview} isMenuPreview={isMenuPreview}>
       <Card
         mb="0"
-        mt={c.icon ? "md" : undefined}
+        mt="md"
         withBorder
         c={textColor}
         bg={backgroundColor}
@@ -48,7 +57,7 @@ export default function CountdownCard({
         className={
           isPreview
             ? ""
-            : "active:translate-y-1 transition-transform duration-100 ease-out "
+            : "active:translate-y-1 transition-transform duration-100 ease-out"
         }
       >
         <Card.Section></Card.Section>
@@ -98,19 +107,122 @@ export default function CountdownCard({
   );
 }
 
+const CLASS_ITEM_LABEL =
+  "flex flex-col justify-center items-center text-center w-full pointer-events-none";
+
 function MenuWrapper({
   children,
   disabled,
   c,
+  isMenuPreview,
 }: {
   children: React.ReactNode;
   disabled?: boolean;
   c: Countdown;
+  isMenuPreview?: boolean;
 }) {
   const clipboard = useClipboard({ timeout: 500 });
   const copyVariants = countdownModel.to.copyVariants(c);
   const [zIndex, setZIndex] = useState(0);
   const { textColor, backgroundColor, borderColor } = colorToStyles(c.color);
+
+  const navigate = useNavigate();
+  const [isPinned, setIsPinned] = useState(false);
+
+  const items: {
+    label: string;
+    Icon: React.ElementType;
+    iconWeigth?: "fill";
+    onClick: () => void;
+    closeMenuOnClick?: boolean;
+  }[] = isMenuPreview
+    ? [
+        {
+          label: clipboard.error
+            ? "Copy failed"
+            : clipboard.copied
+              ? "Copied"
+              : "Copy as Text",
+          Icon: clipboard.copied ? CheckIcon : CopyIcon,
+          closeMenuOnClick: false,
+          onClick: () => {
+            clipboard.copy(copyVariants[0].value);
+          },
+        },
+        {
+          label: "Clone",
+          Icon: CopyIcon,
+          closeMenuOnClick: false,
+          onClick: () => {
+            clipboard.copy(copyVariants[0].value);
+          },
+        },
+        {
+          label: "Share",
+          Icon: ShareNetworkIcon,
+          onClick: async () => {
+            share(c.name, `${SHARE_URL}/${countdownModel.parse.url.to(c)}`);
+          },
+        },
+        {
+          label: "Download",
+          Icon: DownloadSimpleIcon,
+          onClick: () => {
+            // Handle download action here
+          },
+        },
+      ]
+    : [
+        {
+          label: "Edit",
+          Icon: PencilSimpleIcon,
+          onClick: () => {
+            navigate(`/edit/${c.id}`);
+          },
+        },
+        {
+          label: isPinned ? "Unpin" : "Pin",
+          closeMenuOnClick: false,
+          Icon: PushPinIcon,
+          iconWeigth: isPinned ? "fill" : undefined,
+          onClick: () => {
+            setIsPinned(!isPinned);
+          },
+        },
+        {
+          label: clipboard.error
+            ? "Copy failed"
+            : clipboard.copied
+              ? "Copied"
+              : "Copy as Text",
+          Icon: clipboard.copied ? CheckIcon : CopyIcon,
+          closeMenuOnClick: false,
+          onClick: () => {
+            clipboard.copy(copyVariants[0].value);
+          },
+        },
+        {
+          label: "Share",
+          Icon: ShareNetworkIcon,
+          onClick: async () => {
+            share(c.name, `${SHARE_URL}/${countdownModel.parse.url.to(c)}`);
+          },
+        },
+        {
+          label: "Download",
+          Icon: DownloadSimpleIcon,
+          onClick: () => {
+            // Handle download action here
+          },
+        },
+        {
+          label: "Delete",
+          Icon: TrashIcon,
+          onClick: () => {
+            // Handle delete action here
+          },
+        },
+      ];
 
   return (
     <Menu
@@ -125,38 +237,42 @@ function MenuWrapper({
       onClose={() => setZIndex(0)}
     >
       <Menu.Target>
-        <div style={{ zIndex }}>{children}</div>
+        <div style={{ zIndex, position: "relative" }}>{children}</div>
       </Menu.Target>
       <Menu.Dropdown
         bg={backgroundColor}
-        c={textColor}
-        style={{ borderColor: borderColor }}
+        style={{
+          borderColor: borderColor,
+          pointerEvents: isMenuPreview ? "none" : "auto",
+        }}
       >
-        <Menu.Item
-          leftSection={<PencilSimpleIcon size={14} />}
-          bg={backgroundColor}
-        >
-          Edit
-        </Menu.Item>
-
-        <Menu.Item
-          onClick={() => clipboard.copy(copyVariants[0].value)}
-          bg={backgroundColor}
-          leftSection={
-            clipboard.copied ? <CheckIcon size={16} /> : <CopyIcon size={14} />
+        <div
+          className={
+            "gap-2 grid " + (isMenuPreview ? "grid-cols-2" : "grid-cols-3")
           }
-          closeMenuOnClick={false}
         >
-          {clipboard.error
-            ? "Copy failed."
-            : clipboard.copied
-              ? "Copied."
-              : "Copy"}
-        </Menu.Item>
-
-        <Menu.Item color="red" leftSection={<TrashIcon size={14} />}>
-          Delete
-        </Menu.Item>
+          {items.map((item) => (
+            <Menu.Item
+              key={item.label}
+              onClick={item.onClick}
+              color={textColor}
+              bg={backgroundColor}
+              className="transition-transform active:translate-y-1 duration-100 ease-out"
+              closeMenuOnClick={item.closeMenuOnClick}
+              classNames={{
+                itemLabel: CLASS_ITEM_LABEL,
+              }}
+            >
+              <item.Icon size={28} weight={item.iconWeigth} />
+              {item.label}
+            </Menu.Item>
+          ))}
+        </div>
+        <Overlay color="#000" backgroundOpacity={0.35} blur={1}>
+          <div className="flex justify-center items-center h-full text-white text-center">
+            Install the app and create your countdowns.
+          </div>
+        </Overlay>
       </Menu.Dropdown>
     </Menu>
   );

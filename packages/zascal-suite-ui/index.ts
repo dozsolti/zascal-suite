@@ -3,7 +3,7 @@ export { PageLayout } from "./components/page-layout";
 export { ZascalSuiteUIProvider } from "./components/provider";
 export { Button } from "./components/button";
 
-export { doHaptic } from "./utils/haptics";
+export { doHaptic, share } from "./utils/haptics";
 export { remap } from "./utils/math";
 export { JSONExtended } from "./utils/json-extended";
 

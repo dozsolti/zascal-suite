@@ -12,3 +12,14 @@ export function doHaptic(type: HapticType) {
     navigator.vibrate(patterns[type]);
   }
 }
+
+export function share(title: string, url: string) {
+  if (typeof navigator.share === "function") {
+    navigator.share({
+      title: title,
+      url: url,
+    });
+  } else {
+    console.log(`Share not supported, URL: ${url}, ${url.length}`);
+  }
+}

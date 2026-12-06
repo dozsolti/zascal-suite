@@ -1,13 +1,18 @@
 export {
   ClockCountdownIcon,
+  ShareNetworkIcon,
   MagnifyingGlassIcon,
   PlusIcon,
   GearSixIcon,
   HourglassHighIcon,
   HourglassLowIcon,
+  HeartIcon,
+  PushPinIcon,
   DotsThreeOutlineIcon,
   CheckIcon,
   CopyIcon,
   TrashIcon,
   PencilSimpleIcon,
+  DownloadSimpleIcon,
+  ArchiveIcon,
 } from "@phosphor-icons/react";

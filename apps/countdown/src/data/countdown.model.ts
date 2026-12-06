@@ -5,6 +5,7 @@ import dayjs from "dayjs";
 import { IS_PRODUCTION } from "../utils/constants";
 import { COLOR_SWATCH, COUNTDOWN_DEFAULT_COLOR } from "@/utils/color";
 import { type DateFormat, dateFormats } from "@/utils/date";
+import { jsonToUrlBase64, urlBase64ToJson } from "@/utils/compress";
 
 export const countdownModel = manageModel<Countdown>()(
   {
@@ -61,6 +62,39 @@ export const countdownModel = manageModel<Countdown>()(
     },
   },
   {
+    parse: {
+      url: {
+        to: (c: Countdown): string => {
+          const obj = {
+            c: c.color,
+            n: c.name,
+            i: c.icon,
+            e: c.endsAt.getTime(),
+            s: c.startsAt.getTime(),
+          };
+
+          return jsonToUrlBase64(obj);
+        },
+        from: (urlParam: string): Countdown | null => {
+          try {
+            const obj = urlBase64ToJson(urlParam);
+
+            return {
+              color: obj.c,
+              name: obj.n,
+              icon: obj.i,
+              endsAt: new Date(Number(obj.e)),
+              description: obj.d,
+              startsAt: new Date(Number(obj.s)),
+              createdAt: new Date(Number(obj.s)),
+              id: "none",
+            };
+          } catch {
+            return null;
+          }
+        },
+      },
+    },
     to: {
       remainingTimesArray: (c) => {
         const days = Math.round(dayjs(c.endsAt).diff(dayjs(), "day"));

@@ -5,6 +5,7 @@ import CreatePage from "./pages/create/create";
 import { createBrowserRouter, Outlet, ScrollRestoration } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { ViewTransition } from "react";
+import { SharePage } from "./pages/share/share";
 
 const router = createBrowserRouter(
   [
@@ -24,6 +25,14 @@ const router = createBrowserRouter(
         {
           path: "/create",
           Component: CreatePage,
+        },
+        {
+          path: "/s/:data",
+          Component: SharePage,
+        },
+        {
+          path: "/s",
+          Component: SharePage,
         },
       ],
     },
