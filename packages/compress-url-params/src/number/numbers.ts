@@ -1,6 +1,6 @@
 import { ALPHABET } from "../constants";
 
-export function encodeNumber(
+export function compressNumber(
   value: number,
   config = { paddedLength: 0 },
 ): string {
@@ -16,7 +16,7 @@ export function encodeNumber(
 
   return result.padStart(config.paddedLength, ALPHABET[0]);
 }
-export function decodeNumber(value: string): number {
+export function decompressNumber(value: string): number {
   let result = 0;
   for (const char of value) {
     const digit = ALPHABET.indexOf(char);
@@ -26,18 +26,18 @@ export function decodeNumber(value: string): number {
   return result;
 }
 
-export function encodeSignedNumber(value: number): string {
+export function compressSignedNumber(value: number): string {
   if (!Number.isSafeInteger(value)) {
     throw new Error("Value must be a safe integer: " + value);
   }
 
   const zigzag = value >= 0 ? value * 2 : -value * 2 - 1;
 
-  return encodeNumber(zigzag);
+  return compressNumber(zigzag);
 }
 
-export function decodeSignedNumber(value: string): number {
-  const zigzag = decodeNumber(value);
+export function decompressSignedNumber(value: string): number {
+  const zigzag = decompressNumber(value);
 
   return zigzag % 2 === 0 ? zigzag / 2 : -(zigzag + 1) / 2;
 }

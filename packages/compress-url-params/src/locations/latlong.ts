@@ -1,5 +1,5 @@
 import type { LatLng } from "../types";
-import { decodeNumber, encodeNumber } from "../number/numbers";
+import { decompressNumber, compressNumber } from "../number/numbers";
 
 // street-level location, around 10m error margin
 const COORDINATE_BITS = 21;
@@ -9,7 +9,7 @@ const COORDINATE_BASE = COORDINATE_MAX + 1;
 const isValid = ({ lat, lng }: LatLng) =>
   lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
 
-export function encodeCoordinates({ lat, lng }: LatLng): string {
+export function compressCoordinates({ lat, lng }: LatLng): string {
   if (!isValid({ lat, lng })) throw new Error("Invalid coordinates");
 
   const qLat = Math.round(((lat + 90) / 180) * COORDINATE_MAX);
@@ -18,13 +18,13 @@ export function encodeCoordinates({ lat, lng }: LatLng): string {
 
   const index = qLat * COORDINATE_BASE + qLng;
 
-  return encodeNumber(index, { padding: 7 });
+  return compressNumber(index, { paddedLength: 7 });
 }
 
-export function decodeCoordinates(value: string): LatLng {
+export function decompressCoordinates(value: string): LatLng {
   if (value.length !== 7) throw new Error("Invalid encoded coordinates");
 
-  const index = decodeNumber(value);
+  const index = decompressNumber(value);
 
   if (index >= COORDINATE_BASE ** 2)
     throw new Error("Invalid encoded coordinates");

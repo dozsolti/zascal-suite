@@ -3,12 +3,15 @@ export { compressHexColor, decompressHexColor } from "./color/color";
 export * from "./date/date";
 
 export {
-  encodeNumber,
-  decodeNumber,
-  encodeSignedNumber,
-  decodeSignedNumber,
+  compressNumber,
+  decompressNumber,
+  compressSignedNumber,
+  decompressSignedNumber,
 } from "./number/numbers";
 
-export { encodeCoordinates, decodeCoordinates } from "./locations/latlong";
+export {
+  compressCoordinates,
+  decompressCoordinates,
+} from "./locations/latlong";
 
 export { encodeUrlParams, decodeUrlParams } from "./main";
