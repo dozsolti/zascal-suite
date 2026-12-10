@@ -4,16 +4,12 @@ import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 import path from "path";
-import { githubPagesSpa } from "@sctg/vite-plugin-github-pages-spa";
 
 export default defineConfig({
   appType: "spa",
   base: "/zascal-suite/countdown",
   plugins: [
     react(),
-    githubPagesSpa({
-      verbose: false,
-    }),
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: "auto",
