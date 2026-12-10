@@ -1,3 +1,5 @@
+import { compressHexColor, decompressHexColor } from "compress-url-params";
+
 export const COUNTDOWN_DEFAULT_COLOR = "#2e2e2e";
 
 const textColor = (hex: string = COUNTDOWN_DEFAULT_COLOR) =>
@@ -11,7 +13,7 @@ const textColor = (hex: string = COUNTDOWN_DEFAULT_COLOR) =>
 
 export const COLOR_SWATCH = [
   "#868e96",
-  "#fa5252",
+  "#b32525",
   "#e64980",
   "#be4bdb",
   "#7950f2",
@@ -26,11 +28,12 @@ export const COLOR_SWATCH = [
 ];
 
 export const colorToStyles = (c: string) => {
+  c = decompressHexColor(compressHexColor(c));
   const hsl = hexToHsl(c);
 
   return {
     textColor: textColor(c),
-    backgroundColor: hslToCss({ ...hsl, l: 27 }),
+    backgroundColor: hslToCss({ ...hsl, l: 30 }),
     borderColor: c,
   };
 };

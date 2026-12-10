@@ -6,6 +6,7 @@ import { VitePWA } from "vite-plugin-pwa";
 import path from "path";
 
 export default defineConfig({
+  appType: "spa",
   base: "/zascal-suite/countdown",
   plugins: [
     react(),

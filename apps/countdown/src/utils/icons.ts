@@ -4,38 +4,46 @@ import PartyHatIcon from "@/assets/images/icons/png/events-party-hat-128.png";
 import PartyInvitationIcon from "@/assets/images/icons/png/events-party-invitation-128.png";
 import PartyMaskIcon from "@/assets/images/icons/png/events-party-mask-128.png";
 import PartyWhistleIcon from "@/assets/images/icons/png/events-party-whistle-128.png";
+import { compressNumber } from "compress-url-params";
 
 export const ICONS = [
   {
-    value: "christmas-tree",
     label: "Christmas Tree",
+    Icon: ChristmasTreeIcon,
   },
   {
-    value: "christmas-stocking",
     label: "Christmas Stocking",
+    Icon: ChristmasStockingIcon,
   },
   {
-    value: "events-party-hat",
     label: "Party Hat",
+    Icon: PartyHatIcon,
   },
   {
-    value: "events-party-invitation",
     label: "Party Invitation",
+    Icon: PartyInvitationIcon,
   },
   {
-    value: "events-party-mask",
     label: "Party Mask",
+    Icon: PartyMaskIcon,
   },
   {
-    value: "events-party-whistle",
     label: "Party Whistle",
+    Icon: PartyWhistleIcon,
   },
-];
-export const ICONS_PATH_MAP: Record<(typeof ICONS)[number]["value"], string> = {
-  "christmas-tree": ChristmasTreeIcon,
-  "christmas-stocking": ChristmasStockingIcon,
-  "events-party-hat": PartyHatIcon,
-  "events-party-invitation": PartyInvitationIcon,
-  "events-party-mask": PartyMaskIcon,
-  "events-party-whistle": PartyWhistleIcon,
-};
+].map(({ label, Icon }, index) => ({
+  label,
+  Icon,
+  value: compressNumber(index + 1, { paddedLength: 2 }),
+}));
+
+export const ICONS_PATH_MAP: Record<(typeof ICONS)[number]["value"], string> =
+  ICONS.reduce(
+    (acc, { value, Icon }) => {
+      acc[value] = Icon;
+      return acc;
+    },
+    {} as Record<(typeof ICONS)[number]["value"], string>,
+  );
+
+// console.log(ICONS_PATH_MAP);

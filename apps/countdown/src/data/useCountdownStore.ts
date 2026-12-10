@@ -6,17 +6,40 @@ import storage from "./storage";
 
 type StoreStates = {
   countdowns: Countdown[];
-  addCountdown: (c: Countdown) => void;
 };
 
 type StoreActions = {
-  addCountdown: (c: Countdown) => void;
+  updateOrCreateCountdown: (c: Countdown) => void;
+  getCountdownById: (id: string | undefined) => Countdown | undefined;
+  setCountdownPinned: (id: string, pinned: boolean) => void;
+  deleteCountdown: (id: string) => void;
 };
 
-const store: StateCreator<StoreStates & StoreActions> = (set) => ({
+const store: StateCreator<StoreStates & StoreActions> = (set, get) => ({
   countdowns: countdownsModel.inits.default(),
-  addCountdown: (c: Countdown) =>
-    set((state) => ({ countdowns: [c, ...state.countdowns] })),
+
+  updateOrCreateCountdown: (c: Countdown) =>
+    set((state) => {
+      const existingIndex = state.countdowns.findIndex((x) => x.id === c.id);
+      if (existingIndex !== -1) {
+        const newCountdowns = [...state.countdowns];
+        newCountdowns[existingIndex] = c;
+        return { countdowns: newCountdowns };
+      }
+      return { countdowns: [c, ...state.countdowns] };
+    }),
+  deleteCountdown: (id: string) =>
+    set((state) => ({
+      countdowns: state.countdowns.filter((c) => c.id !== id),
+    })),
+  setCountdownPinned: (id: string, pinned: boolean) =>
+    set((state) => ({
+      countdowns: state.countdowns.map((c) =>
+        c.id === id ? { ...c, pinned } : c,
+      ),
+    })),
+  getCountdownById: (id: string | undefined) =>
+    id ? get().countdowns.find((c) => c.id === id) : undefined,
 });
 
 export const useCountdownStore = create<StoreStates & StoreActions>()(

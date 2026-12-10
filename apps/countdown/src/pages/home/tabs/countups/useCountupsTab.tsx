@@ -43,9 +43,6 @@ export function useCountupsTab(): TabHook {
     name: "Count Ups",
     icon: <HourglassLowIcon size={24} weight="fill" />,
     actions: [
-      <ButtonIcon key="header-search" size="input-sm" variant="default">
-        <MagnifyingGlassIcon size={14} />
-      </ButtonIcon>,
       <Button
         key="header-new"
         leftSection={<PlusIcon size={14} />}

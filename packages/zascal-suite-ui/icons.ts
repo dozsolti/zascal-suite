@@ -15,4 +15,5 @@ export {
   PencilSimpleIcon,
   DownloadSimpleIcon,
   ArchiveIcon,
+  QuestionMarkIcon,
 } from "@phosphor-icons/react";

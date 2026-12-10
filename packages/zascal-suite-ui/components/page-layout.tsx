@@ -5,12 +5,21 @@ import { PageLayoutWrapper } from "./page-wrapper";
 
 export type PageLayoutProps = PageLayoutWrapperProps & {
   children: React.ReactNode;
+  centerContent?: boolean;
 };
 
-export function PageLayout({ children, ...props }: PageLayoutProps) {
+export function PageLayout({
+  children,
+  centerContent,
+  ...props
+}: PageLayoutProps) {
   return (
     <PageLayoutWrapper {...props}>
-      <AppShell.Main>{children}</AppShell.Main>
+      <AppShell.Main
+        className={centerContent ? "items-center justify-center grid" : ""}
+      >
+        {children}
+      </AppShell.Main>
     </PageLayoutWrapper>
   );
 }

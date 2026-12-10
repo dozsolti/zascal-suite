@@ -21,7 +21,11 @@ export function SharePage() {
   );
 
   return (
-    <PageLayout title={`Countdown`} onBack={() => navigation("/")}>
+    <PageLayout
+      title={`Countdown`}
+      onBack={() => navigation("/")}
+      centerContent
+    >
       {!data || !countdown ? (
         <div>Shared link is invalid.</div>
       ) : (

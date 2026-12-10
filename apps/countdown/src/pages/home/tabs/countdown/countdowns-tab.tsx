@@ -56,9 +56,26 @@ export function CountdownsTab({
           <CountdownItemSkeleton key={c.id} />
         )),
         content: (
-          <div className="gap-2 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-            {countdownsData.map((c) => (
-              <CountdownCard c={c} key={c.id} />
+          <div className="gap-2 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 pb-28">
+            {countdownsData.map((c, index) => (
+              <div
+                key={c.id}
+                onClick={(e) =>
+                  e.currentTarget.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center",
+                    inline: "nearest",
+                  })
+                }
+                className={
+                  "cursor-pointer " +
+                  (index != 0 && !c.pinned && countdownsData[index - 1].pinned
+                    ? " mt-4"
+                    : "")
+                }
+              >
+                <CountdownCard c={c} key={c.id} />
+              </div>
             ))}
           </div>
         ),

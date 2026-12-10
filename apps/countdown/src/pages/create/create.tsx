@@ -1,11 +1,11 @@
-import { PageLayout, useForm } from "zascal-suite-ui";
+import { Checkbox, PageLayout, TimePicker, useForm } from "zascal-suite-ui";
+import { useParams } from "react-router";
 import { countdownModel } from "@/data/countdown.model";
-import { COLOR_SWATCH } from "@/utils/color";
+import { COLOR_SWATCH, colorToStyles } from "@/utils/color";
 import { useCountdownStore } from "@/data/useCountdownStore";
 import CountdownCard from "@/components/countdown-card";
 import { ClockCountdownIcon } from "zascal-suite-ui/icons";
 import { useNavigate } from "react-router";
-import dayjs from "dayjs";
 import { useState } from "react";
 import {
   TextInput,
@@ -20,13 +20,22 @@ import {
 } from "zascal-suite-ui";
 import type { Countdown } from "@/data/types";
 import { IconPicker } from "./components/icon-picker";
+import { getTomorrow } from "@/utils/date";
 
 function useCreatePage(navigate: (path: string) => void) {
-  const { addCountdown } = useCountdownStore();
+  const { id } = useParams();
+  const { getCountdownById, updateOrCreateCountdown } = useCountdownStore();
+  const oldCountdown = getCountdownById(id);
 
   const form = useForm({
-    initialValues: countdownModel.to.createFormDefault(),
+    initialValues: countdownModel.to.createFormDefault(oldCountdown),
     onValuesChange: (values) => {
+      // if (values.time) {
+      //   const [hour, minute] = values.time.split(":").map(Number);
+      //   values.endsAt.setUTCHours(hour, minute, 0, 0);
+      // } else {
+      //   values.endsAt.setUTCHours(0, 0, 0, 0);
+      // }
       setPreviewCountdown(countdownModel.to.preview(null, values));
     },
   });
@@ -35,16 +44,23 @@ function useCreatePage(navigate: (path: string) => void) {
   );
 
   const onSubmit = (values: typeof form.values) => {
-    addCountdown({
+    const obj = {
       id: `${new Date().getTime()}`,
-      name: values.name,
-      createdAt: new Date(),
-      endsAt: new Date(values.endsAt),
       startsAt: new Date(),
-      description: values.description,
-      color: values.color,
+      createdAt: new Date(),
+      name: values.name,
       icon: values.icon,
-    });
+      color: values.color,
+      description: values.description,
+      endsAt: new Date(values.endsAt),
+    };
+    if (oldCountdown) {
+      obj.id = oldCountdown.id;
+      obj.createdAt = oldCountdown.createdAt;
+      obj.startsAt = oldCountdown.startsAt;
+    }
+
+    updateOrCreateCountdown(obj);
     navigate("/");
   };
 
@@ -57,6 +73,7 @@ export default function CreatePage() {
   const { form, previewCountdown, onSubmit } = useCreatePage(navigate);
 
   const [expanded, { toggle }] = useDisclosure(false);
+  const { textColor, backgroundColor } = colorToStyles(previewCountdown.color);
 
   return (
     <>
@@ -98,25 +115,37 @@ export default function CreatePage() {
             value={form.getInputProps("icon").value}
             onChange={(value) => form.setFieldValue("icon", value)}
           />
-
-          <DatePicker
-            headerControlsOrder={["level", "previous", "next"]}
-            styles={{
-              calendarHeaderLevel: {
-                justifyContent: "flex-start",
-                paddingInlineStart: 8,
-              },
-            }}
-            fullWidth
-            size="xs"
-            minDate={dayjs().add(1, "day").toDate()}
-            key={form.key("endsAt")}
-            {...form.getInputProps("endsAt")}
-          />
-          {/* <TimePicker label="Time" clearable /> */}
+          <div className="gap-2 grid grid-cols-1 md:grid-cols-2">
+            <DatePicker
+              headerControlsOrder={["level", "previous", "next"]}
+              styles={{
+                calendarHeaderLevel: {
+                  justifyContent: "flex-start",
+                  paddingInlineStart: 8,
+                },
+              }}
+              fullWidth
+              size="xs"
+              type="default"
+              minDate={getTomorrow().toDate()}
+              key={form.key("endsAt")}
+              {...form.getInputProps("endsAt")}
+            />
+            {/* <TimePicker
+              label="Time"
+              clearable
+              key={form.key("time")}
+              {...form.getInputProps("time")}
+            /> */}
+          </div>
 
           <Divider label={<Text>More details</Text>} onClick={toggle} />
-          <Collapse expanded={expanded}>
+          <Collapse expanded={expanded} className="space-y-4">
+            <Checkbox
+              label="Only work days?"
+              size="md"
+              color={form.getInputProps("color").value}
+            />
             <Textarea
               placeholder="Description"
               key={form.key("description")}
@@ -126,9 +155,10 @@ export default function CreatePage() {
 
           <Button
             type="submit"
-            bg={form.getInputProps("color").value}
             mt="xs"
             size="md"
+            c={textColor}
+            bg={backgroundColor}
           >
             Save
           </Button>

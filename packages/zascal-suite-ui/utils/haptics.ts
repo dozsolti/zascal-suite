@@ -19,7 +19,6 @@ export function share(title: string, url: string) {
       title: title,
       url: url,
     });
-  } else {
-    console.log(`Share not supported, URL: ${url}, ${url.length}`);
   }
+  // else { console.log(`Share not supported, URL: ${url}, ${url.length}`); }
 }

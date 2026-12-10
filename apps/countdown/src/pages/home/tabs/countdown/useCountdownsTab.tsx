@@ -2,7 +2,7 @@ import { useInterval, Button, type TabHook, ButtonIcon } from "zascal-suite-ui";
 import type { Countdown } from "@/data/types";
 import { useCountdownStore } from "@/data/useCountdownStore";
 import { countdownModel } from "@/data/countdown.model";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { type ContentState } from "@/components";
 import {
   HourglassHighIcon,
@@ -27,16 +27,21 @@ function recalculateCountdowns(countdowns: Countdown[]): CountdownData[] {
 
 export function useCountdownsTab(): TabHook {
   const navigate = useNavigate();
+
   const { countdowns } = useCountdownStore();
+  countdowns.sort(countdownModel.sort.byPinned);
+
   const [countdownsData, setCountdownsData] = useState<CountdownData[]>(
-    recalculateCountdowns(countdowns.sort(countdownModel.sort.byEndDate)),
+    recalculateCountdowns(countdowns),
   );
 
+  useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
+    setCountdownsData(recalculateCountdowns(countdowns));
+  }, [countdowns]);
+
   useInterval(
-    () =>
-      setCountdownsData(
-        recalculateCountdowns(countdowns.sort(countdownModel.sort.byEndDate)),
-      ),
+    () => setCountdownsData(recalculateCountdowns(countdowns)),
     1000,
     {
       autoInvoke: true,

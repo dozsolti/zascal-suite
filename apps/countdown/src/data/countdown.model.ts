@@ -4,22 +4,12 @@ import { remap } from "zascal-suite-ui";
 import dayjs from "dayjs";
 import { IS_PRODUCTION } from "../utils/constants";
 import { COLOR_SWATCH, COUNTDOWN_DEFAULT_COLOR } from "@/utils/color";
-import { type DateFormat, dateFormats } from "@/utils/date";
-import { jsonToUrlBase64, urlBase64ToJson } from "@/utils/compress";
+import { type DateFormat, dateFormats, getTomorrow } from "@/utils/date";
+import { decodeUrlParams, encodeUrlParams } from "compress-url-params";
 
 export const countdownModel = manageModel<Countdown>()(
   {
     templates: {
-      default: {
-        id: "default",
-        name: "",
-        description: "",
-        createdAt: new Date(),
-        startsAt: new Date(),
-        endsAt: new Date(Date.now() + 24 * 60 * 60 * 1000), // 1 day from now
-        color: COUNTDOWN_DEFAULT_COLOR,
-        icon: "christmas-stocking",
-      },
       xmas: {
         id: "xmas",
         name: "Christmas",
@@ -64,29 +54,32 @@ export const countdownModel = manageModel<Countdown>()(
   {
     parse: {
       url: {
-        to: (c: Countdown): string => {
-          const obj = {
-            c: c.color,
-            n: c.name,
-            i: c.icon,
-            e: c.endsAt.getTime(),
-            s: c.startsAt.getTime(),
-          };
-
-          return jsonToUrlBase64(obj);
-        },
+        to: (c: Countdown): string =>
+          encodeUrlParams([
+            { value: c.color, type: "color" },
+            { value: c.endsAt, type: "datetime" }, // check why is a day behind
+            { value: c.startsAt, type: "datetime" },
+            { value: c.icon || "AA", type: "exact2" },
+            { value: c.name, type: "text" },
+          ]),
         from: (urlParam: string): Countdown | null => {
           try {
-            const obj = urlBase64ToJson(urlParam);
+            const obj = decodeUrlParams(urlParam, [
+              { name: "color", type: "color" },
+              { name: "endsAt", type: "datetime" },
+              { name: "startsAt", type: "datetime" },
+              { name: "icon", type: "exact2" },
+              { name: "name", type: "text" },
+            ]);
 
             return {
-              color: obj.c,
-              name: obj.n,
-              icon: obj.i,
-              endsAt: new Date(Number(obj.e)),
-              description: obj.d,
-              startsAt: new Date(Number(obj.s)),
-              createdAt: new Date(Number(obj.s)),
+              color: obj.color,
+              name: obj.name,
+              icon: obj.icon == "AA" ? undefined : obj.icon,
+              endsAt: new Date(Number(obj.endsAt)),
+              startsAt: new Date(Number(obj.startsAt)),
+              createdAt: new Date(Number(obj.startsAt)),
+              description: "",
               id: "none",
             };
           } catch {
@@ -150,13 +143,19 @@ export const countdownModel = manageModel<Countdown>()(
           },
         ];
       },
-      createFormDefault: () => {
-        return {
+      createFormDefault: (overrides: Partial<Countdown> = {}) => {
+        const emptyCountdown = {
           name: "",
           description: "",
           icon: "",
-          endsAt: countdownModel.templates.default.endsAt.toISOString(),
+          time: "",
+          endsAt: getTomorrow().toDate(),
           color: COLOR_SWATCH[Math.floor(Math.random() * COLOR_SWATCH.length)],
+        };
+
+        return {
+          ...emptyCountdown,
+          ...overrides,
         };
       },
       preview: (
@@ -164,7 +163,7 @@ export const countdownModel = manageModel<Countdown>()(
         props: {
           name: string;
           description: string;
-          endsAt: string;
+          endsAt: Date;
           color: string;
           icon: string;
         } | null,
@@ -196,6 +195,12 @@ export const countdownModel = manageModel<Countdown>()(
         if (a.endsAt > now && b.endsAt <= now) return -1;
         return a.endsAt.getTime() - b.endsAt.getTime();
       },
+      byPinned: (a: Countdown, b: Countdown) => {
+        if (a.pinned && !b.pinned) return -1;
+        if (!a.pinned && b.pinned) return 1;
+        return 0;
+      },
+      shuffle: () => Math.random() - 0.5,
     },
   },
 );

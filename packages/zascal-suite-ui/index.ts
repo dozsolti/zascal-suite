@@ -25,10 +25,12 @@ export {
   Menu,
   Stack,
   Badge,
+  FloatingIndicator,
   Select,
   InputWrapper,
   type SelectProps,
   EmptyState,
+  Checkbox,
   Overlay,
 } from "@mantine/core";
 
