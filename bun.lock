@@ -24,6 +24,7 @@
       "version": "0.0.0",
       "dependencies": {
         "@tailwindcss/vite": "catalog:ui",
+        "compress-url-params": "workspace:*",
         "dayjs": "catalog:",
         "idb-keyval": "^6.3.0",
         "isbot": "^5",
@@ -49,6 +50,15 @@
         "typescript": "catalog:",
         "vite": "catalog:",
         "vite-plugin-pwa": "catalog:",
+      },
+    },
+    "packages/compress-url-params": {
+      "name": "compress-url-params",
+      "devDependencies": {
+        "@types/bun": "^1.4.5",
+      },
+      "peerDependencies": {
+        "typescript": "^7",
       },
     },
     "packages/zascal-suite-ui": {
@@ -662,6 +672,8 @@
     "commander": ["commander@2.20.3", "", {}, "sha512-GpVkmM8vF2vQUkj2LvZmD35JxeJOLCwJ9cUkugyk2nuhbv3+mJvpLYYt+0+USMxE+oj+ey/lJEnhZw75x/OMcQ=="],
 
     "common-tags": ["common-tags@1.8.2", "", {}, "sha512-gk/Z852D2Wtb//0I+kRFNKKE9dIIVirjoqPoA1wJU+XePVXZfGeBpk45+A1rKO4Q43prqWBNY/MiIeRLbPWUaA=="],
+
+    "compress-url-params": ["compress-url-params@workspace:packages/compress-url-params"],
 
     "confbox": ["confbox@0.3.2", "", {}, "sha512-ZUAKhKlkCOrIGKc8cj7zek9s9z1mveHif/25nUshI2BzCRzF7KH7KHa+Lnh2ubq+e1tIlaFuP763mzW4qVoehg=="],
 

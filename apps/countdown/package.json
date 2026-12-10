@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "catalog:ui",
+    "compress-url-params": "workspace:*",
     "dayjs": "catalog:",
     "idb-keyval": "^6.3.0",
     "isbot": "^5",
