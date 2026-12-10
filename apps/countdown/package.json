@@ -27,6 +27,7 @@
     "@babel/core": "^7.29.7",
     "@react-router/dev": "catalog:",
     "@rolldown/plugin-babel": "^0.3.0",
+    "@sctg/vite-plugin-github-pages-spa": "catalog:",
     "@types/babel__core": "^7.20.5",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
