@@ -1,8 +1,10 @@
+import { useCountdownStore } from "@/data/useCountdownStore";
 import { isRouteErrorResponse, useNavigate, useRouteError } from "react-router";
 import { Button, EmptyState, PageLayout } from "zascal-suite-ui";
 import { QuestionMarkIcon } from "zascal-suite-ui/icons";
 
 export default function ErrorPage() {
+  const { clearCountdowns } = useCountdownStore();
   let error = useRouteError();
   const renderContent = () => {
     if (isRouteErrorResponse(error)) {
@@ -40,6 +42,16 @@ export default function ErrorPage() {
             {renderContent()}
             <Button variant="default" onClick={() => navigate("/")}>
               Go Home
+            </Button>
+            <Button
+              variant="default"
+              onClick={() => {
+                if (confirm("Are you sure you want to clear all data?")) {
+                  clearCountdowns();
+                }
+              }}
+            >
+              Clear data
             </Button>
           </div>
         </EmptyState.Actions>

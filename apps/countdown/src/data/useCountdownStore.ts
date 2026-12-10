@@ -13,6 +13,7 @@ type StoreActions = {
   getCountdownById: (id: string | undefined) => Countdown | undefined;
   setCountdownPinned: (id: string, pinned: boolean) => void;
   deleteCountdown: (id: string) => void;
+  clearCountdowns: () => void;
 };
 
 const store: StateCreator<StoreStates & StoreActions> = (set, get) => ({
@@ -40,6 +41,10 @@ const store: StateCreator<StoreStates & StoreActions> = (set, get) => ({
     })),
   getCountdownById: (id: string | undefined) =>
     id ? get().countdowns.find((c) => c.id === id) : undefined,
+  clearCountdowns: () =>
+    set(() => ({
+      countdowns: [],
+    })),
 });
 
 export const useCountdownStore = create<StoreStates & StoreActions>()(
