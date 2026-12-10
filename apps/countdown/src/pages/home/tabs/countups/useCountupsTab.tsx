@@ -1,10 +1,6 @@
 import { Stack, Text, Card, Group, Badge } from "zascal-suite-ui";
-import { Button, ButtonIcon, type TabHook } from "zascal-suite-ui";
-import {
-  MagnifyingGlassIcon,
-  PlusIcon,
-  HourglassLowIcon,
-} from "zascal-suite-ui/icons";
+import { Button, type TabHook } from "zascal-suite-ui";
+import { PlusIcon, HourglassLowIcon } from "zascal-suite-ui/icons";
 
 interface CountupItem {
   id: string;
