@@ -39,14 +39,16 @@ jobs:
       - name: Build applications
         run: |
           bun run --cwd apps/countdown build
+          bun run --cwd apps/mood-tracker build
 
       - name: Assemble deployment
         run: |
           mkdir -p site
           touch site/index.html 
-          echo "<h1>Welcome</h1> <a href='./countdown'>Countdown</a>" > site/index.html
+          echo "<h1>Welcome</h1> <a href='./countdown'>Countdown</a> <a href='./mood-tracker'>Mood Tracker</a>" > site/index.html
 
           cp -r apps/countdown/dist site/countdown
+          cp -r apps/mood-tracker/dist site/mood-tracker
 
       - uses: actions/configure-pages@v5
 
