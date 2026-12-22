@@ -22,6 +22,7 @@ import {
   PencilSimpleIcon,
   PushPinIcon,
   TrashIcon,
+  HourglassLowIcon,
 } from "zascal-suite-ui/icons";
 import { useCountdownStore } from "@/data/useCountdownStore";
 
@@ -31,6 +32,7 @@ const CLASS_ITEM_LABEL =
 function useCountdownCardMenu(
   c: Countdown,
   isMenuPreview: boolean,
+  isFinished: boolean,
   openDeleteModal: () => void,
 ) {
   const navigate = useNavigate();
@@ -47,79 +49,122 @@ function useCountdownCardMenu(
     onClick: () => void;
     closeMenuOnClick?: boolean;
   }[] => {
-    if (!isMenuPreview)
+    if (isFinished) {
+      if (isMenuPreview)
+        return [
+          {
+            label: "Convert to Count up",
+            Icon: HourglassLowIcon,
+            iconWeigth: "fill",
+            disabled: true,
+            onClick: async () => {},
+          },
+        ];
+      else
+        return [
+          {
+            label: "Edit",
+            Icon: PencilSimpleIcon,
+            onClick: () => {
+              navigate(`/edit/${c.id}`);
+            },
+          },
+          {
+            label: "Share",
+            Icon: ShareNetworkIcon,
+            onClick: async () => {
+              const param = countdownModel.parse.url.to(c);
+              share(c.name, `${SHARE_URL}/${param}`);
+              if (!IS_PRODUCTION) navigate(`/share/${param}`);
+            },
+          },
+          {
+            label: "Convert to Count up",
+            Icon: HourglassLowIcon,
+            iconWeigth: "fill",
+            disabled: true,
+            onClick: async () => {},
+          },
+          {
+            label: "Delete",
+            Icon: TrashIcon,
+            onClick: openDeleteModal,
+          },
+        ];
+    }
+    if (isMenuPreview)
       return [
         {
-          label: "Edit",
-          Icon: PencilSimpleIcon,
-          onClick: () => {
-            navigate(`/edit/${c.id}`);
-          },
+          label: "Copy as Text",
+          Icon: CopyIcon,
+          onClick: () => {},
         },
         {
-          label: c.pinned ? "Unpin" : "Pin",
-          Icon: PushPinIcon,
-          iconWeigth: c.pinned ? "fill" : undefined,
-          onClick: () => {
-            setCountdownPinned(c.id, !c.pinned);
-          },
-        },
-        {
-          label: clipboard.error
-            ? "Copy failed"
-            : clipboard.copied
-              ? "Copied"
-              : "Copy as Text",
-          Icon: clipboard.copied ? CheckIcon : CopyIcon,
-          closeMenuOnClick: false,
-          onClick: () => {
-            clipboard.copy(copyVariants[0].value);
-          },
+          label: "Clone",
+          Icon: CopyIcon,
+          onClick: () => {},
         },
         {
           label: "Share",
           Icon: ShareNetworkIcon,
-          onClick: async () => {
-            const param = countdownModel.parse.url.to(c);
-            share(c.name, `${SHARE_URL}/${param}`);
-            if (!IS_PRODUCTION) navigate(`/share/${param}`);
-          },
+          onClick: async () => {},
         },
         {
           label: "Download",
           Icon: DownloadSimpleIcon,
-          disabled: true,
-          onClick: () => {
-            // Handle download action here
-          },
-        },
-        {
-          label: "Delete",
-          Icon: TrashIcon,
-          onClick: openDeleteModal,
+          onClick: () => {},
         },
       ];
 
     return [
       {
-        label: "Copy as Text",
-        Icon: CopyIcon,
-        onClick: () => {},
+        label: "Edit",
+        Icon: PencilSimpleIcon,
+        onClick: () => {
+          navigate(`/edit/${c.id}`);
+        },
       },
       {
-        label: "Clone",
-        Icon: CopyIcon,
-        onClick: () => {},
+        label: c.pinned ? "Unpin" : "Pin",
+        Icon: PushPinIcon,
+        iconWeigth: c.pinned ? "fill" : undefined,
+        onClick: () => {
+          setCountdownPinned(c.id, !c.pinned);
+        },
+      },
+      {
+        label: clipboard.error
+          ? "Copy failed"
+          : clipboard.copied
+            ? "Copied"
+            : "Copy as Text",
+        Icon: clipboard.copied ? CheckIcon : CopyIcon,
+        closeMenuOnClick: false,
+        onClick: () => {
+          clipboard.copy(copyVariants[0].value);
+        },
       },
       {
         label: "Share",
         Icon: ShareNetworkIcon,
-        onClick: async () => {},
+        onClick: async () => {
+          const param = countdownModel.parse.url.to(c);
+          share(c.name, `${SHARE_URL}/${param}`);
+          if (!IS_PRODUCTION) navigate(`/share/${param}`);
+        },
       },
       {
         label: "Download",
         Icon: DownloadSimpleIcon,
-        onClick: () => {},
+        disabled: true,
+        onClick: () => {
+          // Handle download action here
+        },
+      },
+      {
+        label: "Delete",
+        Icon: TrashIcon,
+        onClick: openDeleteModal,
       },
     ];
   };
@@ -137,11 +182,13 @@ export default function CountdownCardMenu({
   disabled,
   c,
   isMenuPreview = false,
+  isFinished = false,
 }: {
   children: React.ReactNode;
   disabled?: boolean;
   c: Countdown;
   isMenuPreview?: boolean;
+  isFinished: boolean;
 }) {
   const [opened, setOpened] = useState(false);
   const [
@@ -152,6 +199,7 @@ export default function CountdownCardMenu({
   const { items, zIndex, toggleZIndex, deleteCountdown } = useCountdownCardMenu(
     c,
     isMenuPreview,
+    isFinished,
     openDeleteModal,
   );
   const { textColor, backgroundColor, borderColor } = colorToStyles(c.color);
@@ -177,7 +225,13 @@ export default function CountdownCardMenu({
       onClose={toggleZIndex}
     >
       <Menu.Target>
-        <div style={{ zIndex, position: "relative" }}>
+        <div
+          style={{
+            zIndex,
+            position: "relative",
+            opacity: opened ? 1 : !isFinished ? 1 : 0.5,
+          }}
+        >
           {children}
           <Modal
             opened={openedDeleteModal}
@@ -197,6 +251,7 @@ export default function CountdownCardMenu({
           </Modal>
         </div>
       </Menu.Target>
+
       <Menu.Dropdown
         bg={backgroundColor}
         style={{
@@ -206,20 +261,28 @@ export default function CountdownCardMenu({
       >
         <div
           className={
-            "gap-2 grid " + (isMenuPreview ? "grid-cols-2" : "grid-cols-3")
+            "gap-2 grid " +
+            (items.length < 2
+              ? "grid-cols-1"
+              : items.length < 5
+                ? "grid-cols-2"
+                : "grid-cols-3")
           }
         >
           {items.map((item) => (
             <Menu.Item
               key={item.label}
               onClick={item.onClick}
-              color={textColor}
               disabled={item.disabled}
               bg={backgroundColor}
               className="transition-transform active:translate-y-1 duration-100 ease-out"
               closeMenuOnClick={item.closeMenuOnClick}
               classNames={{
                 itemLabel: CLASS_ITEM_LABEL,
+              }}
+              style={{
+                color: textColor,
+                opacity: item.disabled ? 0.35 : 1,
               }}
             >
               <item.Icon size={28} weight={item.iconWeigth} />

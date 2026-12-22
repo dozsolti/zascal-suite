@@ -33,7 +33,9 @@
   },
   "scripts": {
     "dev:countdown": "bun --filter countdown dev",
+    "dev:mood-tracker": "bun --filter mood-tracker dev --host",
     "build:countdown": "bun --filter countdown build",
+    "build:mood-tracker": "bun --filter mood-tracker build",
     "size:countdown": "du -ah apps/countdown/dist",
     "typecheck": "bun check"
   },

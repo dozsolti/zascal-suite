@@ -4,7 +4,12 @@ import { remap } from "zascal-suite-ui";
 import dayjs from "dayjs";
 import { IS_PRODUCTION } from "../utils/constants";
 import { COLOR_SWATCH, COUNTDOWN_DEFAULT_COLOR } from "@/utils/color";
-import { type DateFormat, dateFormats, getTomorrow } from "@/utils/date";
+import {
+  type DateFormat,
+  dateFormats,
+  getTomorrow,
+  remainingWorkDays,
+} from "@/utils/date";
 import { decodeUrlParams, encodeUrlParams } from "compress-url-params";
 
 export const countdownModel = manageModel<Countdown>()(
@@ -90,22 +95,26 @@ export const countdownModel = manageModel<Countdown>()(
     },
     to: {
       remainingTimesArray: (c) => {
-        const days = Math.round(dayjs(c.endsAt).diff(dayjs(), "day"));
-        const hours = Math.round(
-          dayjs(c.endsAt).diff(dayjs(), "hour") - days * 24,
-        );
+        const now = dayjs();
+        const end = dayjs(c.endsAt);
+        const calendarDays = Math.round(end.diff(now, "day"));
+        const hours = Math.round(end.diff(now, "hour") - calendarDays * 24);
 
         const minutes = Math.round(
-          dayjs(c.endsAt).diff(dayjs(), "minute") - hours * 60 - days * 24 * 60,
+          end.diff(now, "minute") - hours * 60 - calendarDays * 24 * 60,
         );
         const seconds = Math.round(
-          dayjs(c.endsAt).diff(dayjs(), "second") -
+          end.diff(now, "second") -
             minutes * 60 -
             hours * 3600 -
-            days * 86400,
+            calendarDays * 86400,
         );
 
-        if (days <= 0) {
+        const days = c.onlyWorkDays
+          ? remainingWorkDays(now, end)
+          : calendarDays;
+
+        if (calendarDays <= 0) {
           if (hours <= 0)
             return [
               { name: "minutes", value: minutes },
@@ -125,6 +134,7 @@ export const countdownModel = manageModel<Countdown>()(
           { name: "seconds", value: seconds },
         ];
       },
+
       percentage: (c) =>
         remap(
           new Date().getTime(),
@@ -151,6 +161,7 @@ export const countdownModel = manageModel<Countdown>()(
           time: "",
           endsAt: getTomorrow().toDate(),
           color: COLOR_SWATCH[Math.floor(Math.random() * COLOR_SWATCH.length)],
+          onlyWorkDays: false,
         };
 
         return {
@@ -166,6 +177,7 @@ export const countdownModel = manageModel<Countdown>()(
           endsAt: Date;
           color: string;
           icon: string;
+          onlyWorkDays?: boolean;
         } | null,
       ) => ({
         id: "temp",
@@ -174,6 +186,7 @@ export const countdownModel = manageModel<Countdown>()(
         icon: props?.icon || "",
         endsAt: props?.endsAt ? new Date(props.endsAt) : new Date(),
         description: props?.description ?? "",
+        onlyWorkDays: props?.onlyWorkDays ?? false,
         createdAt: new Date(),
         startsAt: new Date(),
       }),
@@ -199,6 +212,29 @@ export const countdownModel = manageModel<Countdown>()(
         if (a.pinned && !b.pinned) return -1;
         if (!a.pinned && b.pinned) return 1;
         return 0;
+      },
+      byFinished: (a: Countdown, b: Countdown) => {
+        if (
+          countdownModel.is.notFinished(a) &&
+          !countdownModel.is.notFinished(b)
+        )
+          return 1;
+        if (
+          countdownModel.is.notFinished(b) &&
+          !countdownModel.is.notFinished(a)
+        )
+          return -1;
+        return 0;
+      },
+      byPinnedThenFinishedThenEndDate: (a: Countdown, b: Countdown) => {
+        const pinnedComparison: number = countdownModel.sort.byPinned(a, b);
+        if (pinnedComparison !== 0) return pinnedComparison;
+
+        const finishedComparison: number = countdownModel.sort.byFinished(a, b);
+        if (finishedComparison !== 0) return finishedComparison;
+
+        const endDateComparison: number = countdownModel.sort.byEndDate(a, b);
+        return endDateComparison;
       },
       shuffle: () => Math.random() - 0.5,
     },

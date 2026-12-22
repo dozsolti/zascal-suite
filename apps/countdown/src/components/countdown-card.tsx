@@ -27,14 +27,19 @@ export default function CountdownCard({
   const remaining = countdownModel.to.remainingTimesArray(c);
   const percentage = countdownModel.to.percentage(c);
   const hasPercentage = c.createdAt.getTime() != c.startsAt.getTime();
+  const isFinished = !countdownModel.is.notFinished(c);
 
   const { textColor, backgroundColor, borderColor } = colorToStyles(c.color);
 
   return (
-    <CountdownCardMenu c={c} disabled={isPreview} isMenuPreview={isMenuPreview}>
+    <CountdownCardMenu
+      c={c}
+      disabled={isPreview}
+      isMenuPreview={isMenuPreview}
+      isFinished={isFinished}
+    >
       <Card
         mb="0"
-        mt="md"
         px="sm"
         withBorder
         c={textColor}
@@ -67,6 +72,7 @@ export default function CountdownCard({
                 {c.name} {hasPercentage && `(${percentage.toFixed(0)}%)`}
               </Text>
               <Text size="xs" fw="lighter" fs="italic">
+                {isFinished ? `Finished at ` : ""}
                 {countdownModel.to.date(c, "short")}
               </Text>
             </div>
@@ -76,17 +82,19 @@ export default function CountdownCard({
             <DotsThreeOutlineIcon size={18} weight="fill" color={textColor} />
           </ButtonIcon>
         </Group>
-        <Group pt="sm" justify="space-between" wrap="balance">
-          {remaining.map((r) => (
-            <div
-              key={r.name}
-              className="flex flex-row lg:flex-row md:flex-col xl:flex-col flex-1 items-baseline md:items-center xl:items-center gap-2"
-            >
-              <RollingNumber value={r.value} fz="24px" />
-              <Text>{r.name}</Text>
-            </div>
-          ))}
-        </Group>
+        {!isFinished && (
+          <Group pt="sm" justify="space-between" wrap="balance">
+            {remaining.map((r) => (
+              <div
+                key={r.name}
+                className="flex flex-row lg:flex-row md:flex-col xl:flex-col flex-1 items-baseline md:items-center xl:items-center gap-2"
+              >
+                <RollingNumber value={r.value} fz="24px" />
+                <Text>{r.name}</Text>
+              </div>
+            ))}
+          </Group>
+        )}
         {hasPercentage && <Progress value={percentage} color="lime" mt="sm" />}
       </Card>
     </CountdownCardMenu>

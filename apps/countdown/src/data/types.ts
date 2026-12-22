@@ -11,6 +11,7 @@ export type Countdown = {
   endsAt: Date;
 
   pinned?: boolean;
+  onlyWorkDays?: boolean;
 };
 
 // export type CountdownStorageVariant = Pick + Stringify

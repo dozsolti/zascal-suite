@@ -1,14 +1,10 @@
-import { useInterval, Button, type TabHook, ButtonIcon } from "zascal-suite-ui";
+import { useInterval, Button, type TabHook } from "zascal-suite-ui";
 import type { Countdown } from "@/data/types";
 import { useCountdownStore } from "@/data/useCountdownStore";
 import { countdownModel } from "@/data/countdown.model";
 import { useEffect, useState } from "react";
 import { type ContentState } from "@/components";
-import {
-  HourglassHighIcon,
-  MagnifyingGlassIcon,
-  PlusIcon,
-} from "zascal-suite-ui/icons";
+import { HourglassHighIcon, PlusIcon } from "zascal-suite-ui/icons";
 import { CountdownsTab } from "./countdowns-tab";
 import { useNavigate } from "react-router";
 
@@ -29,7 +25,7 @@ export function useCountdownsTab(): TabHook {
   const navigate = useNavigate();
 
   const { countdowns } = useCountdownStore();
-  countdowns.sort(countdownModel.sort.byPinned);
+  countdowns.sort(countdownModel.sort.byPinnedThenFinishedThenEndDate);
 
   const [countdownsData, setCountdownsData] = useState<CountdownData[]>(
     recalculateCountdowns(countdowns),
@@ -61,9 +57,9 @@ export function useCountdownsTab(): TabHook {
         return [];
       default:
         return [
-          <ButtonIcon key="header-search" size="input-sm" variant="default">
-            <MagnifyingGlassIcon size={14} />
-          </ButtonIcon>,
+          // <ButtonIcon key="header-search" size="input-sm" variant="default">
+          //   <MagnifyingGlassIcon size={14} />
+          // </ButtonIcon>,
           <Button
             key="header-new"
             leftSection={<PlusIcon size={14} />}

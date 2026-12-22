@@ -10,7 +10,7 @@ import { PageLayoutWrapper, type PageLayoutWrapperProps } from "./page-wrapper";
 export type TabHook = {
   name: string;
   icon: React.ReactNode;
-  actions: React.ReactNode[];
+  actions?: React.ReactNode[];
   component: React.ReactNode;
 };
 

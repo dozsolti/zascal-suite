@@ -16,4 +16,8 @@ export {
   DownloadSimpleIcon,
   ArchiveIcon,
   QuestionMarkIcon,
+  SmileyStickerIcon,
+  CalendarDotsIcon,
+  ImageSquareIcon,
+  LinkSimpleIcon,
 } from "@phosphor-icons/react";

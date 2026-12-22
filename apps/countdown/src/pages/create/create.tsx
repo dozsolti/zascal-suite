@@ -1,4 +1,4 @@
-import { Checkbox, PageLayout, useForm } from "zascal-suite-ui";
+import { Checkbox, PageLayout, TimePicker, useForm } from "zascal-suite-ui";
 import { useParams } from "react-router";
 import { countdownModel } from "@/data/countdown.model";
 import { COLOR_SWATCH, colorToStyles } from "@/utils/color";
@@ -53,6 +53,7 @@ function useCreatePage(navigate: (path: string) => void) {
       color: values.color,
       description: values.description,
       endsAt: new Date(values.endsAt),
+      onlyWorkDays: values.onlyWorkDays,
     };
     if (oldCountdown) {
       obj.id = oldCountdown.id;
@@ -131,12 +132,12 @@ export default function CreatePage() {
               key={form.key("endsAt")}
               {...form.getInputProps("endsAt")}
             />
-            {/* <TimePicker
+            <TimePicker
               label="Time"
               clearable
               key={form.key("time")}
               {...form.getInputProps("time")}
-            /> */}
+            />
           </div>
 
           <Divider label={<Text>More details</Text>} onClick={toggle} />
@@ -145,6 +146,8 @@ export default function CreatePage() {
               label="Only work days?"
               size="md"
               color={form.getInputProps("color").value}
+              key={form.key("onlyWorkDays")}
+              {...form.getInputProps("onlyWorkDays", { type: "checkbox" })}
             />
             <Textarea
               placeholder="Description"

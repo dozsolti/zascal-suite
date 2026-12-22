@@ -32,6 +32,10 @@ export {
   EmptyState,
   Checkbox,
   Overlay,
+  SegmentedControl,
+  Timeline,
+  Avatar,
+  Dialog,
 } from "@mantine/core";
 
 export { useInterval, useDisclosure, useClipboard } from "@mantine/hooks";
