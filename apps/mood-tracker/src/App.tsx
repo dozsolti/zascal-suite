@@ -44,7 +44,7 @@ const router = createBrowserRouter(
     },
   ],
   {
-    basename: "/zascal-suite/mood",
+    basename: "/zascal-suite/mood-tracker",
   },
 );
 
